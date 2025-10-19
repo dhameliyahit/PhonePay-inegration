@@ -58,7 +58,7 @@ app.get("/check-status", async (req, res) => {
 
         const status = response.state;
 
-        const frontEndUrl = process.env.frontEndUrl;
+        const frontEndUrl = process.env.frontEndUrl || "http://hd-phonepay.vercel.app";
 
         if (status === "COMPLETED") {
             return res.redirect(`${frontEndUrl}/success`);
